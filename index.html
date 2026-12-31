@@ -139,6 +139,8 @@
   .callout ul{margin:8px 0 0;padding-left:18px}
   .callout li{margin-bottom:6px}
   footer{margin-top:30px;font-size:.73rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  footer a.link{color:var(--muted)}
+  footer a.link:hover{color:var(--ink)}
   footer a.repo{display:inline-flex;align-items:center;gap:6px;color:var(--muted);
     text-decoration:none;margin-top:10px;font-size:.78rem}
   footer a.repo:hover{color:var(--ink)}
@@ -212,22 +214,44 @@
   <p class="count">{{ gameCount }} games shown · {{ otaCount }} you can watch in {{ markets[market].short }}</p>
 
   <div class="callout">
-    <strong>How the verdict is computed</strong>
-    <p style="margin:8px 0 0">Sunday-afternoon games aren't assigned to markets until about 12 days out, so "OTA" and "No" are the cases the rules settle: national windows are always carried, your home team is always carried, and a game is blocked when the home team occupies the same network in the same time slot. Everything else is a genuine "Maybe" — check <em>506 Sports</em> coverage maps the week of.</p>
-    <p style="margin:8px 0 0">One simplification: each Sunday only one of FOX or CBS gets a doubleheader, and the single-header network shows just one game in your market. That isn't known this far ahead, so some late-window "Maybe" rows will resolve to no.</p>
+    <strong>How the Verdict is Computed</strong>
+    <p style="margin:8px 0 0">Sunday afternoon games aren't assigned to markets until about 12 days out, so "OTA" and "No" are the cases the rules engine settles: national windows are always carried, your home team is always carried, and a game is blocked when the home team occupies the same network in the same time slot. Everything else is a genuine "Maybe" — check <em>zanzu.football</em> the week of.</p>
+    <p style="margin:8px 0 0">Each Sunday only one of FOX or CBS gets a doubleheader, and the single-header network shows just one game in your market. The single-header games aren't known far ahead of time, so some late-window "Maybe" rows will resolve to no. Occasionally, single-headers will be flexed to the late window to avoid home market games.</p>
+    <p style="margin:8px 0 0">Network assignments for Sunday afternoon games follow the visiting conference rule and can be cross-flexed. Weeks 15–18 are subject to flex scheduling; Week 18 times and networks are set in early January. Streaming exclusive (ESPN, Netflix, etc.) games are broadcast over the air only in the participating teams' home markets.</p>
   </div>
 
   <div class="callout">
-    <strong>Market notes</strong>
+    <strong>TBD Games</strong>
     <ul>
-      <li><strong>Roanoke, DC and Norfolk are all Commanders markets</strong> — same home team, but three independent secondary picks. DC is a top-10 market and reliably gets the full doubleheader; Roanoke often doesn't.</li>
-      <li><strong>Baltimore is the odd one out</strong>, and that's what makes it useful. The Ravens are AFC, so they eat CBS windows and leave FOX comparatively open — the reverse of your other three.</li>
-      <li>Baltimore and DC are adjacent markets and Baltimore stations sometimes pick up Commanders games anyway. Treat Commanders "Maybe" rows in Baltimore as better than even.</li>
+      <li><strong>Week 16</strong> schedule set after week 14, adding two Saturday games:
+        <ul>
+          <li>16:30 EST</li>
+          <li>20:00 EST</li>
+        </ul>
+      </li>
+      <li><strong>Week 17</strong> schedule set after week 15, adding two Saturday games:
+        <ul>
+          <li>16:30 EST on NBC</li>
+          <li>20:00 EST on Peacock</li>
+        </ul>
+      </li>
+      <li><strong>Week 18</strong> matchups, networks, and schedule announced following week 17.
+        <ul>
+          <li>Three Saturday games:
+            <ul>
+              <li>13:00 EST on Netflix</li>
+              <li>16:30 EST on ESPN/ABC</li>
+              <li>16:30 EST on ESPN/ABC</li>
+            </ul>
+          <li>Regular Sunday schedule.</li>
+          <li>No TNF or MNF.</li>
+        </ul>
+      </li>
     </ul>
   </div>
 
   <footer>
-    Last updated 2026-10-11. Network assignments for Sunday afternoon games follow the visiting conference rule and can be cross-flexed. Weeks 15–18 are subject to flex scheduling; Week 18 times and networks are set in early January. Netflix games simulcast over the air only in the participating teams' home markets — none of which are these four.
+    Last updated 2026-12-31. While my source code is released under the MIT license, all rights to team names, network names, streaming service names, game scores, and the <a class="link" href="https://www.nfl.com/schedules" target="_blank" rel="noopener">NFL schedule</a> itself belong to their respective holders. This website is built by a fan for fans and is not associated with the NFL, any team, or any organization.
     <br/><br/>
     <a class="repo" href="https://github.com/kj4ezj/nfl" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
